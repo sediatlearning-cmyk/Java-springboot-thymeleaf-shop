@@ -12,6 +12,10 @@ public class ArticleServiceImpl implements IArticleService {
 
     IArticleRepository articleRepository;
 
+    public ArticleServiceImpl (IArticleRepository articleRepository){
+        this.articleRepository = articleRepository;
+    }
+
     @Override
     public List<Article> getAllArticles() {
        return articleRepository.findAll();
