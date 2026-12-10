@@ -1,10 +1,11 @@
 package com.fms.fr.java_springboot_thymeleaf_shop.controllers;
 
-import java.util.List;
 
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.fms.fr.java_springboot_thymeleaf_shop.models.Article;
 import com.fms.fr.java_springboot_thymeleaf_shop.services.article.IArticleService;
@@ -20,8 +21,8 @@ public class ArticleController {
 
 
     @GetMapping("/index")
-    public String index(Model model){
-        List<Article> articles = articleService.getAllArticles();
+    public String index(Model model, @RequestParam(name="page", defaultValue = "0") int page){
+        Page<Article> articles = articleService.getArticlesByPage(page, 5);
         model.addAttribute("listArticle", articles);
         return "articles";
     }
