@@ -33,4 +33,9 @@ public class ArticleServiceImpl implements IArticleService {
     public void deleteArticle(Long id) {
        articleRepository.deleteById(id);
     }
+
+    @Override
+    public void saveArticle(Article article) {
+       articleRepository.save(article);
+    }
 }
