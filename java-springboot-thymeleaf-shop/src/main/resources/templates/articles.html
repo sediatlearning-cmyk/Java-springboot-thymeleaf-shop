@@ -46,7 +46,7 @@
                     <ul class="pagination">
                         <li class="page-item" th:each="i : ${#numbers.sequence(0, listArticle.totalPages - 1)}"
                             th:classappend="${i == listArticle.number} ? 'active' : ''">
-                            <a class="page-link" th:href="@{/index(page=${i})}" th:text="${i + 1}">
+                            <a class="page-link" th:href="@{/index(page=${i}, keyword=${keyword})}" th:text="${i + 1}">
                             </a>
                         </li>
                     </ul>
