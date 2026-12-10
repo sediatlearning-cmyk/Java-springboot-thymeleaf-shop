@@ -29,4 +29,8 @@ public class ArticleServiceImpl implements IArticleService {
         return articleRepository.findByArticleNameContains(keyword, PageRequest.of(page, size));
     }
 
+    @Override
+    public void deleteArticle(Long id) {
+       articleRepository.deleteById(id);
+    }
 }
