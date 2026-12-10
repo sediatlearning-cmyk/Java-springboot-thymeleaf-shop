@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.fms.fr.java_springboot_thymeleaf_shop.dtos.ArticleForm;
 import com.fms.fr.java_springboot_thymeleaf_shop.models.Article;
 import com.fms.fr.java_springboot_thymeleaf_shop.services.article.IArticleService;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -49,8 +50,8 @@ public class ArticleController {
     
     @GetMapping("/article")
     public String displayPageArticle(Model model) {
-        model.addAttribute("article", new Article());
-        return "article";
+        model.addAttribute("articleForm", new ArticleForm());
+        return "addArticle";
     }
     
     @PostMapping("/save")
