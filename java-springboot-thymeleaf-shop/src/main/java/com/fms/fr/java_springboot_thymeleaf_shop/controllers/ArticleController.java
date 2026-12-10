@@ -6,9 +6,13 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.fms.fr.java_springboot_thymeleaf_shop.models.Article;
 import com.fms.fr.java_springboot_thymeleaf_shop.services.article.IArticleService;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 @Controller
 public class ArticleController {
@@ -30,5 +34,17 @@ public class ArticleController {
         return "articles";
     }
 
+    @PostMapping("/delete")
+    public String deleteArticle(@RequestParam("id") Long id,
+                                @RequestParam(name="page", defaultValue="0") int page,
+                                @RequestParam(name="keyword", defaultValue="")String keyword,
+                                RedirectAttributes redirectAttributes) {
+        articleService.deleteArticle(id);
+
+        redirectAttributes.addAttribute("page", page);
+        redirectAttributes.addAttribute("keyword", keyword);
+        return "redirect:/index";
+    }
+    
 
 }
