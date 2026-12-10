@@ -26,7 +26,7 @@ public class ArticleServiceImpl implements IArticleService {
     }
 
     public Page<Article> searchArticles(String keyword, int page, int size){
-        return articleRepository.findByNameContains(keyword, PageRequest.of(page, size));
+        return articleRepository.findByArticleNameContains(keyword, PageRequest.of(page, size));
     }
 
 }
