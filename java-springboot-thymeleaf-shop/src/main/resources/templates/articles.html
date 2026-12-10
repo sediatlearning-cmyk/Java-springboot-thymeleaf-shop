@@ -9,6 +9,15 @@
 </head>
 
 <body>
+    <nav th:if="${listArticle.totalPages > 0}">
+        <ul class="pagination">
+            <li class="page-item" th:each="i : ${#numbers.sequence(0, listArticle.totalPages - 1)}"
+                th:classappend="${i == listArticle.number} ? 'active' : ''">
+                <a class="page-link" th:href="@{/index(page=${i})}" th:text="${i + 1}">
+                </a>
+            </li>
+        </ul>
+    </nav>
     <div class="container mt-4">
         <div class="card border-primary">
             <div class="card-header bg-primary text-white">
