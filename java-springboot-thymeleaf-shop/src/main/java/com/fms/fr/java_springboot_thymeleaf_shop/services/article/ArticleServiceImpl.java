@@ -2,6 +2,9 @@ package com.fms.fr.java_springboot_thymeleaf_shop.services.article;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import com.fms.fr.java_springboot_thymeleaf_shop.models.Article;
@@ -17,8 +20,8 @@ public class ArticleServiceImpl implements IArticleService {
     }
 
     @Override
-    public List<Article> getAllArticles() {
-       return articleRepository.findAll();
+    public Page<Article> getArticlesByPage(int page, int size) {
+       return articleRepository.findAll(PageRequest.of(page, size, Sort.by("id")));
     }
 
 }
