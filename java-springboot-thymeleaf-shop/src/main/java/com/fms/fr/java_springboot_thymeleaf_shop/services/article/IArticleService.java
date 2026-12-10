@@ -11,4 +11,6 @@ public interface IArticleService {
     Page<Article> searchArticles(String keyword, int page, int size);
 
     void deleteArticle(Long id);
+
+    void saveArticle(Article article);
 }
