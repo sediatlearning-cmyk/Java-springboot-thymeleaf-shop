@@ -19,7 +19,7 @@ public class ArticleController {
     }
 
 
-     @GetMapping("/index")
+    @GetMapping("/index")
     public String index(Model model){
         List<Article> articles = articleService.getAllArticles();
         model.addAttribute("listArticle", articles);
