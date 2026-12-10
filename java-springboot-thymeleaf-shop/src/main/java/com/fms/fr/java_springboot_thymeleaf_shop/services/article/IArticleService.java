@@ -9,4 +9,6 @@ public interface IArticleService {
     Page<Article> getArticlesByPage(int page, int size);
 
     Page<Article> searchArticles(String keyword, int page, int size);
+
+    void deleteArticle(Long id);
 }
