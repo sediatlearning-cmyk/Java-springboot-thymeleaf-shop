@@ -13,7 +13,7 @@ import com.fms.fr.java_springboot_thymeleaf_shop.dtos.ArticleForm;
 import com.fms.fr.java_springboot_thymeleaf_shop.models.Article;
 import com.fms.fr.java_springboot_thymeleaf_shop.services.article.IArticleService;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+
 
 
 @Controller
